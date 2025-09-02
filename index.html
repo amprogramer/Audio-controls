@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Audio Controls</title>
+    <style>
+      body {
+        margin: 30px;
+      }
+      button {
+        margin: 5px;
+        padding: 5px 10px;
+        cursor: pointer;
+      }
+      input[type="range"] {
+        width: 350px;
+        margin: 5px;
+      }
+      #timeDisplay {
+        margin-left: 10px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="audioPlayer" src="./sponge-bob.mp3"></audio>
+    <input type="range" id="seekBar" value="0" min="0" step="1" />
+    <span id="timeDisplay">0:00 / 0:00</span>
+    <br />
+    <button onclick="playAudio()">Play</button>
+    <button onclick="pauseAudio()">Stop</button>
+    <button onclick="rewindAudio()">«</button>
+    <button onclick="backwardAudio()"><</button>
+    <button onclick="forwardAudio()">></button>
+    <button onclick="fastForwardAudio()">»</button>
+    <button onclick="muteAudio()">Mute</button>
+    <br />
+    <label>Speed</label>
+    <input
+      type="range"
+      id="speedControl"
+      min="0.5"
+      max="2"
+      step="0.1"
+      value="1"
+    />
+
+    <script>
+      const audio = document.getElementById("audioPlayer");
+      const seekBar = document.getElementById("seekBar");
+      const speedControl = document.getElementById("speedControl");
+      const timeDisplay = document.getElementById("timeDisplay");
+
+      function playAudio() {
+        audio.play();
+      }
+      function pauseAudio() {
+        audio.pause();
+      }
+      function rewindAudio() {
+        audio.currentTime -= 10;
+      }
+      function forwardAudio() {
+        audio.currentTime += 10;
+      }
+      function backwardAudio() {
+        audio.currentTime -= 5;
+      }
+      function fastForwardAudio() {
+        audio.currentTime += 5;
+      }
+      function muteAudio() {
+        audio.muted = !audio.muted;
+      }
+
+      function formatTime(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${minutes}:${secs < 10 ? "0" : ""}${secs}`;
+      }
+
+      audio.addEventListener("timeupdate", () => {
+        seekBar.max = audio.duration;
+        seekBar.value = audio.currentTime;
+        timeDisplay.textContent = `${formatTime(
+          audio.currentTime
+        )} / ${formatTime(audio.duration)}`;
+      });
+
+      seekBar.addEventListener("input", () => {
+        audio.currentTime = seekBar.value;
+      });
+
+      speedControl.addEventListener("input", () => {
+        audio.playbackRate = speedControl.value;
+      });
+    </script>
+  </body>
+</html>
